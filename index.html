@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Material Generator Agent</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle custom scrollbars for panels and campaign library */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+  <!-- Main Application Shell -->
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Marketing Material Generator Agent</h1>
+            <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate">Brand-aligned copywriting, persuasion scoring &amp; campaign library</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Engine Status Pill -->
+          <span id="engineBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Template Engine Mode
+          </span>
+
+          <!-- API Key Modal Trigger -->
+          <button id="openApiModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+            <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+            </svg>
+            <span id="apiKeyBtnLabel">Set Gemini Key</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+            <!-- Sun icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Non-blocking Toast / Status Banner -->
+    <div id="statusBanner" class="hidden max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+      <div id="statusBannerInner" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border">
+        <span id="statusBannerText"></span>
+        <button id="dismissBannerBtn" type="button" class="text-current opacity-70 hover:opacity-100 p-1 cursor-pointer" aria-label="Dismiss notification">✕</button>
+      </div>
+    </div>
+
+    <!-- Main 3-Column Workspace Grid -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (4 cols): Brand Profile Configuration -->
+      <section class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-base font-semibold tracking-tight">1. Brand Profile</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Define guardrails and positioning for your agent</p>
+          </div>
+          <button id="resetBrandBtn" type="button" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline cursor-pointer">
+            Sample Brand
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Brand Name -->
+          <div>
+            <label for="brandNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Brand Name
+            </label>
+            <input id="brandNameInput" type="text" placeholder="e.g., PulseLedger" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+          </div>
+
+          <!-- Target Audience -->
+          <div>
+            <label for="targetAudienceInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Target Audience
+            </label>
+            <input id="targetAudienceInput" type="text" placeholder="e.g., Seed-to-Series B SaaS founders & ops leads" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+          </div>
+
+          <!-- Brand Voice / Tone -->
+          <div>
+            <label for="brandToneSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Brand Voice &amp; Tone
+            </label>
+            <select id="brandToneSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition cursor-pointer">
+              <option value="Bold & Direct">Bold &amp; Direct</option>
+              <option value="Warm & Empathetic">Warm &amp; Empathetic</option>
+              <option value="Authoritative & Analytical">Authoritative &amp; Analytical</option>
+              <option value="Playful & Witty">Playful &amp; Witty</option>
+              <option value="Minimalist & Luxurious">Minimalist &amp; Luxurious</option>
+            </select>
+          </div>
+
+          <!-- Key Value Propositions -->
+          <div>
+            <label for="valuePropsInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Key Value Propositions
+            </label>
+            <textarea id="valuePropsInput" rows="3" placeholder="List core benefits, differentiators, or proof points..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition resize-y"></textarea>
+          </div>
+
+          <!-- Banned Phrases -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="bannedPhrasesInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Banned Phrases
+              </label>
+              <span class="text-[11px] text-slate-400">Comma-separated</span>
+            </div>
+            <input id="bannedPhrasesInput" type="text" placeholder="e.g., game-changer, synergy, revolutionary, unlock" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+            <div id="bannedPillsContainer" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE COLUMN (5 cols): Format Selector, Campaign Brief, Editor & Scoring -->
+      <section class="lg:col-span-5 space-y-6">
+        <!-- Generator Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 class="text-base font-semibold tracking-tight">2. Format &amp; Campaign Brief</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pick a channel format and describe the offer or hook</p>
+          </div>
+
+          <!-- Format Selector Grid -->
+          <div id="formatSelectorGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Marketing Material Format">
+            <!-- Populated & managed via JS for accessible active states -->
+          </div>
+
+          <!-- Campaign Goal / Offer Angle -->
+          <div>
+            <label for="campaignBriefInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Campaign Focus / Offer Angle
+            </label>
+            <textarea id="campaignBriefInput" rows="2" placeholder="e.g., Automated weekly burn-rate alerts before runway dips below 6 months" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition resize-y"></textarea>
+          </div>
+
+          <!-- Generate CTA -->
+          <button id="generateBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-500 hover:to-violet-500 text-white font-semibold text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+            <svg id="generateSpinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <span id="generateBtnText">Generate Marketing Copy</span>
+          </button>
+        </div>
+
+        <!-- Copy Editor, Scoring & Refinement Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h2 class="text-base font-semibold tracking-tight">3. Draft Editor &amp; Quality Score</h2>
+              <p id="activeDraftMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Edit directly, evaluate clarity &amp; persuasion, or refine</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="copyDraftBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copyBtnLabel">Copy</span>
+              </button>
+              <button id="saveDraftBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+                <span>Save to Library</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Draft Title Input -->
+          <div>
+            <label for="draftTitleInput" class="sr-only">Draft Title</label>
+            <input id="draftTitleInput" type="text" placeholder="Draft headline or campaign title..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+          </div>
+
+          <!-- Editable Draft Copy Textarea -->
+          <div>
+            <label for="draftCopyTextarea" class="sr-only">Marketing Copy</label>
+            <textarea id="draftCopyTextarea" rows="8" placeholder="Your generated marketing copy will appear here. You can also type or paste copy to score and refine it." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500 transition resize-y"></textarea>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
+              <span id="wordCountLabel">0 words · 0 chars</span>
+              <span id="bannedWarningLabel" class="hidden text-rose-500 font-medium"></span>
+            </div>
+          </div>
+
+          <!-- Clarity & Persuasion Score Bars -->
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Copy Diagnostic</span>
+              <span id="overallScoreBadge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">-- / 100</span>
+            </div>
+
+            <!-- Clarity Metric -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-slate-700 dark:text-slate-300">Clarity &amp; Scannability</span>
+                <span id="clarityScoreText" class="font-semibold text-slate-600 dark:text-slate-400">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div id="clarityScoreBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Persuasion Metric -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-slate-700 dark:text-slate-300">Persuasion &amp; Offer Hook</span>
+                <span id="persuasionScoreText" class="font-semibold text-slate-600 dark:text-slate-400">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div id="persuasionScoreBar" class="h-full rounded-full bg-brand-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <p id="scoreFeedbackNote" class="text-xs text-slate-500 dark:text-slate-400 pt-0.5">Add or generate copy to see actionable clarity and persuasion insights.</p>
+          </div>
+
+          <!-- Refinement Controls -->
+          <div class="space-y-2.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Refine Copy</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button data-refine="clarity" type="button" class="refine-btn px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 transition cursor-pointer">
+                Sharpen Clarity
+              </button>
+              <button data-refine="persuasion" type="button" class="refine-btn px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50/50 dark:hover:bg-brand-950/30 transition cursor-pointer">
+                Boost Persuasion
+              </button>
+              <button data-refine="punchier" type="button" class="refine-btn px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:border-violet-500 hover:bg-violet-50/50 dark:hover:bg-violet-950/30 transition cursor-pointer">
+                Make Punchier
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (3 cols): Campaign Library -->
+      <aside class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-base font-semibold tracking-tight">4. Campaign Library</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"><span id="libraryCountLabel">0</span> saved drafts</p>
+          </div>
+          <button id="starredFilterBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" aria-pressed="false">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span>Starred</span>
+          </button>
+        </div>
+
+        <!-- Search & Format Filter -->
+        <div class="space-y-2">
+          <input id="librarySearchInput" type="text" placeholder="Search saved drafts..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+        </div>
+
+        <!-- Library List Container -->
+        <div id="libraryList" class="space-y-3 max-h-[680px] overflow-y-auto pr-1">
+          <!-- Draft cards rendered dynamically -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Gemini API Key Modal -->
+  <div id="apiKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="apiModalTitle" class="text-base font-bold">Gemini API Configuration</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Enter your Gemini API key to generate live AI copy with <code class="text-brand-500">gemini-3-flash-preview</code>. Leave blank to use the built-in deterministic template engine.
+          </p>
+        </div>
+        <button id="closeApiModalBtn" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer" aria-label="Close modal">✕</button>
+      </div>
+
+      <div>
+        <label for="apiKeyInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+          Gemini API Key
+        </label>
+        <input id="apiKeyInput" type="password" placeholder="AIza..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+        <p class="text-[11px] text-slate-400 mt-1.5">Stored locally in your browser session/storage for convenience.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="clearApiKeyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          Clear Key (Use Template)
+        </button>
+        <button id="saveApiKeyBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition cursor-pointer">
+          Save Key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Marketing Material Generator Agent
+     * Single-file application managing brand profiles, marketing formats,
+     * Gemini API generation (with exponential backoff & fallback template engine),
+     * live copy scoring/refinement, and a persistent campaign library.
+     */
+    (function () {
+      const STORAGE_KEYS = {
+        STATE: 'mmga_workspace_state_v1',
+        API_KEY: 'mmga_gemini_api_key_v1',
+        THEME: 'mmga_theme_v1'
+      };
+
+      const FORMATS = [
+        {
+          id: 'social',
+          label: 'Social Media Post',
+          hint: 'Hook + insight + CTA',
+          icon: '📱'
+        },
+        {
+          id: 'ad',
+          label: 'Ad Copy',
+          hint: 'Headline, primary & CTA',
+          icon: '🎯'
+        },
+        {
+          id: 'hero',
+          label: 'Landing Page Hero',
+          hint: 'Headline, subhead & button',
+          icon: '🚀'
+        },
+        {
+          id: 'email',
+          label: 'Email Campaign',
+          hint: 'Subject, body & sign-off',
+          icon: '✉️'
+        },
+        {
+          id: 'launch',
+          label: 'Product Launch Blurb',
+          hint: 'Announcement & release note',
+          icon: '✨'
+        }
+      ];
+
+      const SAMPLE_BRAND = {
+        brandName: 'PulseLedger',
+        targetAudience: 'Seed-to-Series B founders and finance operators',
+        brandTone: 'Bold & Direct',
+        valueProps: 'Real-time runway tracking, automated variance alerts, and board-ready cash forecasts in under 5 minutes.',
+        bannedPhrases: 'game-changer, synergy, revolutionary, seamless, unlock'
+      };
+
+      const DEFAULT_STATE = {
+        brand: { ...SAMPLE_BRAND },
+        selectedFormat: 'hero',
+        campaignBrief: 'Automated weekly cash-burn alerts that spot margin drift before runway tightens.',
+        activeDraft: {
+          id: null,
+          title: 'Know Your Runway Before It Shrinks',
+          copy: 'Stop waiting until month-end close to see where your cash is going.\n\nPulseLedger gives seed-to-Series B founders and finance operators real-time runway tracking, automated variance alerts, and board-ready cash forecasts in under 5 minutes.\n\nStart your 14-day workspace trial today.'
+        },
+        library: [
+          {
+            id: 'draft-seed-1',
+            title: 'Stop Guessing Your Burn Rate',
+            format: 'ad',
+            tone: 'Bold & Direct',
+            brandName: 'PulseLedger',
+            copy: 'Headline: Cut Finance Blind Spots in 5 Minutes\nPrimary: Built for seed-to-Series B founders and finance operators. Track live cash runway, catch margin drift early, and export clean board forecasts without spreadsheet chaos.\nCTA: Launch Free Trial',
+            starred: true,
+            clarityScore: 86,
+            persuasionScore: 84,
+            updatedAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString()
+          }
+        ],
+        starredOnly: false,
+        searchQuery: ''
+      };
+
+      let appState = loadInitialState();
+      let apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+      let isGenerating = false;
+
+      // Cached DOM references
+      const dom = {
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        engineBadge: document.getElementById('engineBadge'),
+        apiKeyBtnLabel: document.getElementById('apiKeyBtnLabel'),
+        apiKeyModal: document.getElementById('apiKeyModal'),
+        openApiModalBtn: document.getElementById('openApiModalBtn'),
+        closeApiModalBtn: document.getElementById('closeApiModalBtn'),
+        apiKeyInput: document.getElementById('apiKeyInput'),
+        saveApiKeyBtn: document.getElementById('saveApiKeyBtn'),
+        clearApiKeyBtn: document.getElementById('clearApiKeyBtn'),
+        statusBanner: document.getElementById('statusBanner'),
+        statusBannerInner: document.getElementById('statusBannerInner'),
+        statusBannerText: document.getElementById('statusBannerText'),
+        dismissBannerBtn: document.getElementById('dismissBannerBtn'),
+        resetBrandBtn: document.getElementById('resetBrandBtn'),
+        brandNameInput: document.getElementById('brandNameInput'),
+        targetAudienceInput: document.getElementById('targetAudienceInput'),
+        brandToneSelect: document.getElementById('brandToneSelect'),
+        valuePropsInput: document.getElementById('valuePropsInput'),
+        bannedPhrasesInput: document.getElementById('bannedPhrasesInput'),
+        bannedPillsContainer: document.getElementById('bannedPillsContainer'),
+        formatSelectorGroup: document.getElementById('formatSelectorGroup'),
+        campaignBriefInput: document.getElementById('campaignBriefInput'),
+        generateBtn: document.getElementById('generateBtn'),
+        generateSpinner: document.getElementById('generateSpinner'),
+        generateBtnText: document.getElementById('generateBtnText'),
+        activeDraftMeta: document.getElementById('activeDraftMeta'),
+        copyDraftBtn: document.getElementById('copyDraftBtn'),
+        copyBtnLabel: document.getElementById('copyBtnLabel'),
+        saveDraftBtn: document.getElementById('saveDraftBtn'),
+        draftTitleInput: document.getElementById('draftTitleInput'),
+        draftCopyTextarea: document.getElementById('draftCopyTextarea'),
+        wordCountLabel: document.getElementById('wordCountLabel'),
+        bannedWarningLabel: document.getElementById('bannedWarningLabel'),
+        overallScoreBadge: document.getElementById('overallScoreBadge'),
+        clarityScoreText: document.getElementById('clarityScoreText'),
+        clarityScoreBar: document.getElementById('clarityScoreBar'),
+        persuasionScoreText: document.getElementById('persuasionScoreText'),
+        persuasionScoreBar: document.getElementById('persuasionScoreBar'),
+        scoreFeedbackNote: document.getElementById('scoreFeedbackNote'),
+        refineBtns: document.querySelectorAll('.refine-btn'),
+        libraryCountLabel: document.getElementById('libraryCountLabel'),
+        starredFilterBtn: document.getElementById('starredFilterBtn'),
+        librarySearchInput: document.getElementById('librarySearchInput'),
+        libraryList: document.getElementById('libraryList')
+      };
+
+      /**
+       * Loads persisted workspace state safely with fallback to DEFAULT_STATE.
+       */
+      function loadInitialState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.STATE);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(DEFAULT_STATE),
+            ...parsed,
+            brand: { ...structuredClone(DEFAULT_STATE.brand), ...(parsed.brand || {}) },
+            activeDraft: { ...structuredClone(DEFAULT_STATE.activeDraft), ...(parsed.activeDraft || {}) },
+            library: Array.isArray(parsed.library) ? parsed.library : structuredClone(DEFAULT_STATE.library)
+          };
+        } catch (err) {
+          console.error('Failed to load workspace state:', err);
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      /**
+       * Saves current workspace state to localStorage.
+       */
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
+        } catch (err) {
+          console.error('Failed to persist state:', err);
+        }
+      }
+
+      /**
+       * Displays a non-blocking notification banner (never uses alert/confirm).
+       */
+      function showBanner(message, variant = 'info') {
+        const variants = {
+          info: 'bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-200 border-brand-200 dark:border-brand-800',
+          success: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800',
+          warning: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-800',
+          error: 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-800'
+        };
+        dom.statusBannerInner.className = `rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border ${variants[variant] || variants.info}`;
+        dom.statusBannerText.textContent = message;
+        dom.statusBanner.classList.remove('hidden');
+      }
+
+      function hideBanner() {
+        dom.statusBanner.classList.add('hidden');
+      }
+
+      /**
+       * Initializes light/dark theme from localStorage or system preference.
+       */
+      function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      }
+
+      /**
+       * Updates UI indicators for whether Gemini API key is configured.
+       */
+      function updateEngineStatusUI() {
+        const hasKey = Boolean(apiKey && apiKey.trim().length > 0);
+        dom.apiKeyBtnLabel.textContent = hasKey ? 'Gemini Connected' : 'Set Gemini Key';
+        if (hasKey) {
+          dom.engineBadge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60';
+          dom.engineBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Gemini 3 Flash Active';
+        } else {
+          dom.engineBadge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
+          dom.engineBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Template Engine Mode';
+        }
+      }
+
+      /**
+       * Parses comma-separated banned phrases into clean non-empty strings.
+       */
+      function getBannedPhrasesList() {
+        return (appState.brand.bannedPhrases || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      /**
+       * Renders banned phrase chips underneath the input.
+       */
+      function renderBannedPills() {
+        const phrases = getBannedPhrasesList();
+        dom.bannedPillsContainer.innerHTML = '';
+        if (phrases.length === 0) return;
+
+        phrases.forEach(phrase => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60';
+          pill.textContent = `✕ ${phrase}`;
+          dom.bannedPillsContainer.appendChild(pill);
+        });
+      }
+
+      /**
+       * Renders format selector cards and attaches click listeners.
+       */
+      function renderFormatSelector() {
+        dom.formatSelectorGroup.innerHTML = '';
+        FORMATS.forEach(fmt => {
+          const isSelected = appState.selectedFormat === fmt.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.dataset.formatId = fmt.id;
+          btn.className = isSelected
+            ? 'text-left p-3 rounded-xl border-2 border-brand-500 bg-brand-50/70 dark:bg-brand-950/40 transition cursor-pointer'
+            : 'text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/60 dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-600 transition cursor-pointer';
+
+          btn.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-base" aria-hidden="true">${fmt.icon}</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${fmt.label}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 pl-6">${fmt.hint}</p>
+          `;
+
+          btn.addEventListener('click', () => {
+            appState.selectedFormat = fmt.id;
+            persistState();
+            renderFormatSelector();
+            updateActiveDraftMeta();
+          });
+
+          dom.formatSelectorGroup.appendChild(btn);
+        });
+      }
+
+      function updateActiveDraftMeta() {
+        const fmt = FORMATS.find(f => f.id === appState.selectedFormat) || FORMATS[0];
+        dom.activeDraftMeta.textContent = `Format: ${fmt.label} · Tone: ${appState.brand.brandTone}`;
+      }
+
+      /**
+       * Scrubs any banned phrases from generated/refined copy so brand rules are respected.
+       */
+      function scrubBannedPhrases(text) {
+        const phrases = getBannedPhrasesList();
+        let cleaned = text;
+        phrases.forEach(phrase => {
+          const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`\\b${escaped}\\b`, 'gi');
+          cleaned = cleaned.replace(regex, 'standout');
+        });
+        return cleaned;
+      }
+
+      /**
+       * Evaluates clarity & persuasion scores heuristically based on structure,
+       * brevity, specificity, action verbs, and banned phrase compliance.
+       */
+      function evaluateCopy(copyText) {
+        const trimmed = (copyText || '').trim();
+        if (!trimmed) {
+          return {
+            clarity: 0,
+            persuasion: 0,
+            overall: 0,
+            bannedHits: [],
+            feedback: 'Add or generate copy to see actionable clarity and persuasion insights.'
+          };
+        }
+
+        const words = trimmed.split(/\s+/).filter(Boolean);
+        const wordCount = words.length;
+        const sentences = trimmed.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean);
+        const avgSentenceLen = sentences.length > 0 ? wordCount / sentences.length : wordCount;
+
+        // Check banned phrases
+        const lowerCopy = trimmed.toLowerCase();
+        const bannedHits = getBannedPhrasesList().filter(p => lowerCopy.includes(p.toLowerCase()));
+
+        // Clarity score (0-100)
+        let clarity = 68;
+        if (avgSentenceLen >= 6 && avgSentenceLen <= 18) clarity += 14;
+        else if (avgSentenceLen > 24) clarity -= 12;
+
+        if (wordCount >= 25 && wordCount <= 220) clarity += 10;
+        if (trimmed.includes('\n')) clarity += 5; // scannable line breaks
+        clarity -= bannedHits.length * 8;
+        clarity = Math.max(15, Math.min(99, Math.round(clarity)));
+
+        // Persuasion score (0-100)
+        let persuasion = 62;
+        const actionTriggers = /\b(start|get|try|launch|book|claim|save|cut|build|grow|discover|join|today|free|now|week|minutes|roi|results)\b/i;
+        if (actionTriggers.test(trimmed)) persuasion += 14;
+        if (/\d+%?|\$\d+|\d+x|\d+\s*(min|mins|hr|hrs|days|weeks)/i.test(trimmed)) persuasion += 10; // concrete numbers/proof
+        const brandName = (appState.brand.brandName || '').trim();
+        if (brandName && lowerCopy.includes(brandName.toLowerCase())) persuasion += 6;
+        if (/[!?]/.test(trimmed)) persuasion += 4;
+        persuasion -= bannedHits.length * 8;
+        persuasion = Math.max(15, Math.min(99, Math.round(persuasion)));
+
+        const overall = Math.round((clarity + persuasion) / 2);
+
+        const tips = [];
+        if (bannedHits.length > 0) {
+          tips.push(`Remove banned phrase(s): ${bannedHits.join(', ')}.`);
+        }
+        if (avgSentenceLen > 20) {
+          tips.push('Break long sentences into shorter, punchier lines.');
+        }
+        if (!/\d/.test(trimmed)) {
+          tips.push('Add a specific metric, timeframe, or concrete outcome.');
+        }
+        if (!/\b(start|get|try|book|claim|join|download|learn)\b/i.test(trimmed)) {
+          tips.push('End with a clear call-to-action verb.');
+        }
+        if (tips.length === 0) {
+          tips.push('Strong structure, clear value hook, and clean brand alignment.');
+        }
+
+        return {
+          clarity,
+          persuasion,
+          overall,
+          bannedHits,
+          feedback: tips.slice(0, 2).join(' ')
+        };
+      }
+
+      /**
+       * Updates word/char counters, banned phrase alerts, and diagnostic bars.
+       */
+      function refreshEditorDiagnostics() {
+        const text = dom.draftCopyTextarea.value || '';
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const chars = text.length;
+        dom.wordCountLabel.textContent = `${words} ${words === 1 ? 'word' : 'words'} · ${chars} ${chars === 1 ? 'char' : 'chars'}`;
+
+        const diag = evaluateCopy(text);
+
+        if (diag.bannedHits.length > 0) {
+          dom.bannedWarningLabel.textContent = `Contains banned: ${diag.bannedHits.join(', ')}`;
+          dom.bannedWarningLabel.classList.remove('hidden');
+        } else {
+          dom.bannedWarningLabel.classList.add('hidden');
+        }
+
+        dom.overallScoreBadge.textContent = text.trim() ? `${diag.overall} / 100` : '-- / 100';
+        dom.clarityScoreText.textContent = `${diag.clarity}%`;
+        dom.clarityScoreBar.style.width = `${diag.clarity}%`;
+        dom.persuasionScoreText.textContent = `${diag.persuasion}%`;
+        dom.persuasionScoreBar.style.width = `${diag.persuasion}%`;
+        dom.scoreFeedbackNote.textContent = diag.feedback;
+      }
+
+      /**
+       * Deterministic fallback marketing copy generator when no Gemini API key is set
+       * or if an API call fails.
+       */
+      function generateFallbackCopy(mode = 'generate', refineType = null) {
+        const brand = appState.brand.brandName.trim() || 'Your Brand';
+        const audience = appState.brand.targetAudience.trim() || 'modern teams';
+        const tone = appState.brand.brandTone || 'Bold & Direct';
+        const props = appState.brand.valueProps.trim() || 'Faster execution, clearer visibility, and measurable outcomes.';
+        const brief = appState.campaignBrief.trim() || 'Accelerate results without added complexity.';
+        const fmtId = appState.selectedFormat;
+
+        const toneLead = {
+          'Bold & Direct': 'No fluff. Just measurable momentum.',
+          'Warm & Empathetic': 'Built around how your team actually works every day.',
+          'Authoritative & Analytical': 'Backed by clear signals and repeatable operating workflows.',
+          'Playful & Witty': 'Finally—marketing and ops that do not feel like homework.',
+          'Minimalist & Luxurious': 'Refined clarity. Deliberate impact.'
+        }[tone] || 'Clear value from day one.';
+
+        let title = `${brand} for ${audience}`;
+        let body = '';
+
+        if (mode === 'refine' && dom.draftCopyTextarea.value.trim()) {
+          let current = dom.draftCopyTextarea.value.trim();
+          title = dom.draftTitleInput.value.trim() || title;
+
+          if (refineType === 'clarity') {
+            current = current
+              .replace(/\b(in order to)\b/gi, 'to')
+              .replace(/\b(at this point in time)\b/gi, 'now')
+              .replace(/\b(utilize)\b/gi, 'use');
+            body = `${current}\n\nKey takeaway: ${brief} Designed specifically for ${audience}.`;
+          } else if (refineType === 'persuasion') {
+            body = `${current}\n\nWhy act now: ${props} Start with ${brand} today and turn "${brief}" into an immediate advantage.`;
+          } else {
+            // punchier
+            const lines = current.split(/\n+/).map(l => l.trim()).filter(Boolean);
+            const condensed = lines.map(line => {
+              const w = line.split(/\s+/);
+              return w.length > 18 ? w.slice(0, 16).join(' ') + '...' : line;
+            });
+            body = condensed.join('\n\n');
+          }
+          return { title, copy: scrubBannedPhrases(body) };
+        }
+
+        switch (fmtId) {
+          case 'social':
+            title = `${brand} — ${toneLead}`;
+            body = `${toneLead}\n\nIf you are leading ${audience}, ${brief.toLowerCase()}\n\nHere is what changes with ${brand}:\n• ${props}\n\nWhat is the biggest bottleneck you are solving this quarter?`;
+            break;
+          case 'ad':
+            title = `${brand}: ${brief.slice(0, 52)}`;
+            body = `Headline: ${brand} for ${audience}\nPrimary Text: ${toneLead} ${brief} Core advantages include: ${props}\nCall to Action: Get Started Free`;
+            break;
+          case 'hero':
+            title = `${brief}`;
+            body = `${brand} helps ${audience} move faster with confidence.\n\n${props}\n\n[ Start Free Trial ]   [ See How It Works ]`;
+            break;
+          case 'email':
+            title = `Subject: ${brief.slice(0, 60)}`;
+            body = `Hi there,\n\n${toneLead}\n\nWe built ${brand} to help ${audience} tackle a common challenge: ${brief}\n\nWith ${brand}, you get:\n- ${props}\n\nReady to see it in action? Reply to this note or start your free trial.\n\nBest,\nThe ${brand} Team`;
+            break;
+          case 'launch':
+          default:
+            title = `Introducing ${brand}: ${brief.slice(0, 48)}`;
+            body = `Today we are launching a new way forward for ${audience}.\n\n${brief} ${toneLead}\n\nHighlights:\n• ${props}\n\nAvailable now inside ${brand}.`;
+            break;
+        }
+
+        return {
+          title,
+          copy: scrubBannedPhrases(body)
+        };
+      }
+
+      /**
+       * Calls Gemini API (gemini-3-flash-preview) with exponential backoff retry logic.
+       */
+      async function callGeminiTextAPI(promptText, systemInstructionText) {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+
+        const payload = {
+          contents: [{ parts: [{ text: promptText }] }],
+          systemInstruction: {
+            parts: [{ text: systemInstructionText }]
+          }
+        };
+
+        const maxRetries = 3;
+        let delayMs = 1000;
+
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+              if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+                delayMs *= 2;
+                continue;
+              }
+              const errBody = await response.text().catch(() => '');
+              throw new Error(`Gemini API request failed (${response.status}): ${errBody.slice(0, 140)}`);
+            }
+
+            const data = await response.json();
+            const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!candidateText) {
+              throw new Error('Empty response structure from Gemini API.');
+            }
+            return candidateText.trim();
+          } catch (err) {
+            if (attempt < maxRetries) {
+              await new Promise(resolve => setTimeout(resolve, delayMs));
+              delayMs *= 2;
+              continue;
+            }
+            throw err;
+          }
+        }
+      }
+
+      /**
+       * Parses an AI response that may contain a "TITLE:" header line followed by copy.
+       */
+      function parseTitleAndCopy(rawText, fallbackTitle) {
+        const lines = (rawText || '').trim().split('\n');
+        if (lines.length > 1 && /^title\s*:/i.test(lines[0])) {
+          const parsedTitle = lines[0].replace(/^title\s*:/i, '').trim() || fallbackTitle;
+          const parsedCopy = lines.slice(1).join('\n').trim();
+          return { title: parsedTitle, copy: parsedCopy };
+        }
+        return { title: fallbackTitle, copy: (rawText || '').trim() };
+      }
+
+      function setGeneratingState(loading, labelText = 'Generate Marketing Copy') {
+        isGenerating = loading;
+        dom.generateBtn.disabled = loading;
+        dom.generateSpinner.classList.toggle('hidden', !loading);
+        dom.generateBtnText.textContent = labelText;
+        dom.refineBtns.forEach(btn => {
+          btn.disabled = loading;
+        });
+      }
+
+      /**
+       * Generates new marketing copy using Gemini API (when key is set) or template fallback.
+       */
+      async function handleGenerateCopy() {
+        if (isGenerating) return;
+        hideBanner();
+
+        const fmt = FORMATS.find(f => f.id === appState.selectedFormat) || FORMATS[0];
+        const brand = appState.brand;
+        const bannedList = getBannedPhrasesList();
+
+        setGeneratingState(true, 'Generating Copy...');
+
+        try {
+          if (apiKey && apiKey.trim()) {
+            const systemPrompt = [
+              'You are an expert B2B and consumer marketing copywriter.',
+              `Brand Name: ${brand.brandName || 'Brand'}`,
+              `Target Audience: ${brand.targetAudience || 'General audience'}`,
+              `Tone & Voice: ${brand.brandTone || 'Bold & Direct'}`,
+              `Key Value Propositions: ${brand.valueProps || 'High quality and reliability'}`,
+              bannedList.length ? `STRICT BANNED PHRASES (never use any of these): ${bannedList.join(', ')}` : 'No banned phrases.',
+              'Format your response starting with "TITLE: <concise headline>" on the first line, followed by a blank line and the finished marketing copy.'
+            ].join('\n');
+
+            const userPrompt = [
+              `Create a ${fmt.label} (${fmt.hint}).`,
+              `Campaign Focus / Offer Angle: ${appState.campaignBrief || 'Highlight core product value and clear call-to-action.'}`
+            ].join('\n');
+
+            const raw = await callGeminiTextAPI(userPrompt, systemPrompt);
+            const parsed = parseTitleAndCopy(raw, `${brand.brandName || 'Brand'} — ${fmt.label}`);
+            const finalCopy = scrubBannedPhrases(parsed.copy);
+
+            dom.draftTitleInput.value = parsed.title;
+            dom.draftCopyTextarea.value = finalCopy;
+            appState.activeDraft = {
+              id: null,
+              title: parsed.title,
+              copy: finalCopy
+            };
+            persistState();
+            refreshEditorDiagnostics();
+            showBanner(`Generated ${fmt.label} using Gemini 3 Flash.`, 'success');
+          } else {
+            const fallback = generateFallbackCopy('generate');
+            dom.draftTitleInput.value = fallback.title;
+            dom.draftCopyTextarea.value = fallback.copy;
+            appState.activeDraft = {
+              id: null,
+              title: fallback.title,
+              copy: fallback.copy
+            };
+            persistState();
+            refreshEditorDiagnostics();
+            showBanner('Generated using built-in Template Engine. Add a Gemini API key in the header for live AI copy.', 'info');
+          }
+        } catch (err) {
+          console.error(err);
+          const fallback = generateFallbackCopy('generate');
+          dom.draftTitleInput.value = fallback.title;
+          dom.draftCopyTextarea.value = fallback.copy;
+          appState.activeDraft = {
+            id: null,
+            title: fallback.title,
+            copy: fallback.copy
+          };
+          persistState();
+          refreshEditorDiagnostics();
+          showBanner(`Gemini request fell back to Template Engine: ${err.message}`, 'warning');
+        } finally {
+          setGeneratingState(false);
+        }
+      }
+
+      /**
+       * Refines the current draft in the editor for clarity, persuasion, or punchiness.
+       */
+      async function handleRefineCopy(refineType) {
+        if (isGenerating) return;
+        const currentCopy = dom.draftCopyTextarea.value.trim();
+        if (!currentCopy) {
+          showBanner('Write or generate some marketing copy first before refining.', 'warning');
+          return;
+        }
+
+        hideBanner();
+        const brand = appState.brand;
+        const bannedList = getBannedPhrasesList();
+        const refineGoalMap = {
+          clarity: 'Improve clarity, plain language, and scannability while preserving the core message.',
+          persuasion: 'Boost persuasion, value hooks, urgency, and call-to-action strength.',
+          punchier: 'Tighten wording to be noticeably shorter, crisper, and punchier without losing meaning.'
+        };
+        const goalDescription = refineGoalMap[refineType] || refineGoalMap.clarity;
+
+        setGeneratingState(true, 'Refining Copy...');
+
+        try {
+          if (apiKey && apiKey.trim()) {
+            const systemPrompt = [
+              'You are a conversion copy editor.',
+              `Brand Name: ${brand.brandName || 'Brand'}`,
+              `Target Audience: ${brand.targetAudience || 'General audience'}`,
+              `Tone & Voice: ${brand.brandTone || 'Bold & Direct'}`,
+              bannedList.length ? `STRICT BANNED PHRASES (never use): ${bannedList.join(', ')}` : '',
+              'Return ONLY the refined marketing copy body (no extra commentary).'
+            ].filter(Boolean).join('\n');
+
+            const userPrompt = `${goalDescription}\n\nOriginal Copy:\n${currentCopy}`;
+            const refinedRaw = await callGeminiTextAPI(userPrompt, systemPrompt);
+            const cleaned = scrubBannedPhrases(refinedRaw);
+
+            dom.draftCopyTextarea.value = cleaned;
+            appState.activeDraft.copy = cleaned;
+            persistState();
+            refreshEditorDiagnostics();
+            showBanner('Refined copy with Gemini 3 Flash.', 'success');
+          } else {
+            const fallback = generateFallbackCopy('refine', refineType);
+            dom.draftCopyTextarea.value = fallback.copy;
+            appState.activeDraft.copy = fallback.copy;
+            persistState();
+            refreshEditorDiagnostics();
+            showBanner('Refined copy using Template Engine.', 'info');
+          }
+        } catch (err) {
+          console.error(err);
+          const fallback = generateFallbackCopy('refine', refineType);
+          dom.draftCopyTextarea.value = fallback.copy;
+          appState.activeDraft.copy = fallback.copy;
+          persistState();
+          refreshEditorDiagnostics();
+          showBanner(`Refinement used Template Engine fallback: ${err.message}`, 'warning');
+        } finally {
+          setGeneratingState(false);
+        }
+      }
+
+      /**
+       * Copies the active draft to the clipboard using execCommand fallback.
+       */
+      function handleCopyDraft() {
+        const title = dom.draftTitleInput.value.trim();
+        const body = dom.draftCopyTextarea.value.trim();
+        const fullText = title && !body.includes(title) ? `${title}\n\n${body}` : body;
+
+        if (!fullText) {
+          showBanner('Nothing to copy yet.', 'warning');
+          return;
+        }
+
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = fullText;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempTextarea);
+
+        if (copied) {
+          dom.copyBtnLabel.textContent = 'Copied!';
+          setTimeout(() => {
+            dom.copyBtnLabel.textContent = 'Copy';
+          }, 1600);
+          showBanner('Marketing copy copied to clipboard.', 'success');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(() => {
+            dom.copyBtnLabel.textContent = 'Copied!';
+            setTimeout(() => {
+              dom.copyBtnLabel.textContent = 'Copy';
+            }, 1600);
+            showBanner('Marketing copy copied to clipboard.', 'success');
+          }).catch(() => {
+            showBanner('Unable to copy automatically in this browser context.', 'warning');
+          });
+        }
+      }
+
+      /**
+       * Saves the current editor draft into the Campaign Library.
+       */
+      function handleSaveDraftToLibrary() {
+        const copy = dom.draftCopyTextarea.value.trim();
+        if (!copy) {
+          showBanner('Add marketing copy before saving to the Campaign Library.', 'warning');
+          return;
+        }
+
+        const fmt = FORMATS.find(f => f.id === appState.selectedFormat) || FORMATS[0];
+        const title = dom.draftTitleInput.value.trim() || `${appState.brand.brandName || 'Brand'} ${fmt.label}`;
+        const diag = evaluateCopy(copy);
+
+        const newItem = {
+          id: `draft-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          format: appState.selectedFormat,
+          tone: appState.brand.brandTone,
+          brandName: appState.brand.brandName || 'Brand',
+          copy,
+          starred: false,
+          clarityScore: diag.clarity,
+          persuasionScore: diag.persuasion,
+          updatedAt: new Date().toISOString()
+        };
+
+        appState.library.unshift(newItem);
+        appState.activeDraft.id = newItem.id;
+        appState.activeDraft.title = newItem.title;
+        appState.activeDraft.copy = newItem.copy;
+
+        persistState();
+        renderLibrary();
+        showBanner(`Saved "${title}" to Campaign Library.`, 'success');
+      }
+
+      /**
+       * Renders the Campaign Library list filtered by starred toggle and search query.
+       */
+      function renderLibrary() {
+        const totalCount = appState.library.length;
+        dom.libraryCountLabel.textContent = String(totalCount);
+
+        const query = (appState.searchQuery || '').trim().toLowerCase();
+        const filtered = appState.library.filter(item => {
+          if (appState.starredOnly && !item.starred) return false;
+          if (!query) return true;
+          return (
+            (item.title || '').toLowerCase().includes(query) ||
+            (item.copy || '').toLowerCase().includes(query) ||
+            (item.format || '').toLowerCase().includes(query)
+          );
+        });
+
+        dom.libraryList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400';
+          emptyEl.textContent = appState.starredOnly || query
+            ? 'No matching drafts found.'
+            : 'No saved drafts yet. Generate copy and click "Save to Library".';
+          dom.libraryList.appendChild(emptyEl);
+          return;
+        }
+
+        filtered.forEach(item => {
+          const fmt = FORMATS.find(f => f.id === item.format) || FORMATS[0];
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3.5 space-y-2.5 hover:border-brand-400/70 transition';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-start justify-between gap-2';
+
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'min-w-0 flex-1';
+
+          const badge = document.createElement('span');
+          badge.className = 'inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-100/80 dark:bg-brand-950 text-brand-700 dark:text-brand-300 mb-1';
+          badge.textContent = `${fmt.icon} ${fmt.label}`;
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'text-xs font-bold text-slate-800 dark:text-slate-100 truncate';
+          titleEl.textContent = item.title;
+
+          titleWrap.appendChild(badge);
+          titleWrap.appendChild(titleEl);
+
+          const starBtn = document.createElement('button');
+          starBtn.type = 'button';
+          starBtn.setAttribute('aria-label', item.starred ? 'Unstar draft' : 'Star draft');
+          starBtn.className = `p-1 rounded-lg transition cursor-pointer ${item.starred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-400'}`;
+          starBtn.innerHTML = `
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          `;
+          starBtn.addEventListener('click', () => {
+            item.starred = !item.starred;
+            persistState();
+            renderLibrary();
+          });
+
+          topRow.appendChild(titleWrap);
+          topRow.appendChild(starBtn);
+
+          const previewEl = document.createElement('p');
+          previewEl.className = 'text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed';
+          previewEl.textContent = item.copy;
+
+          const footerRow = document.createElement('div');
+          footerRow.className = 'flex items-center justify-between pt-1 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px]';
+
+          const scoreSpan = document.createElement('span');
+          scoreSpan.className = 'text-slate-500 dark:text-slate-400 font-medium';
+          scoreSpan.textContent = `C:${item.clarityScore ?? '--'}% · P:${item.persuasionScore ?? '--'}%`;
+
+          const actionsWrap = document.createElement('div');
+          actionsWrap.className = 'flex items-center gap-2';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'font-semibold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer';
+          loadBtn.textContent = 'Load';
+          loadBtn.addEventListener('click', () => {
+            appState.selectedFormat = item.format || appState.selectedFormat;
+            appState.activeDraft = {
+              id: item.id,
+              title: item.title,
+              copy: item.copy
+            };
+            dom.draftTitleInput.value = item.title;
+            dom.draftCopyTextarea.value = item.copy;
+            persistState();
+            renderFormatSelector();
+            updateActiveDraftMeta();
+            refreshEditorDiagnostics();
+            showBanner(`Loaded "${item.title}" into editor.`, 'info');
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'font-medium text-rose-500 hover:underline cursor-pointer';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => {
+            appState.library = appState.library.filter(d => d.id !== item.id);
+            persistState();
+            renderLibrary();
+            showBanner(`Deleted "${item.title}".`, 'info');
+          });
+
+          actionsWrap.appendChild(loadBtn);
+          actionsWrap.appendChild(delBtn);
+
+          footerRow.appendChild(scoreSpan);
+          footerRow.appendChild(actionsWrap);
+
+          card.appendChild(topRow);
+          card.appendChild(previewEl);
+          card.appendChild(footerRow);
+          dom.libraryList.appendChild(card);
+        });
+      }
+
+      /**
+       * Syncs form inputs with current appState.
+       */
+      function hydrateFormFields() {
+        dom.brandNameInput.value = appState.brand.brandName || '';
+        dom.targetAudienceInput.value = appState.brand.targetAudience || '';
+        dom.brandToneSelect.value = appState.brand.brandTone || 'Bold & Direct';
+        dom.valuePropsInput.value = appState.brand.valueProps || '';
+        dom.bannedPhrasesInput.value = appState.brand.bannedPhrases || '';
+        dom.campaignBriefInput.value = appState.campaignBrief || '';
+        dom.draftTitleInput.value = appState.activeDraft.title || '';
+        dom.draftCopyTextarea.value = appState.activeDraft.copy || '';
+        dom.apiKeyInput.value = apiKey || '';
+      }
+
+      /**
+       * Binds all event listeners across the workspace.
+       */
+      function bindEvents() {
+        dom.themeToggleBtn.addEventListener('click', toggleTheme);
+        dom.dismissBannerBtn.addEventListener('click', hideBanner);
+
+        // API Key Modal controls
+        dom.openApiModalBtn.addEventListener('click', () => {
+          dom.apiKeyInput.value = apiKey || '';
+          dom.apiKeyModal.classList.remove('hidden');
+          dom.apiKeyModal.classList.add('flex');
+          dom.apiKeyInput.focus();
+        });
+
+        const closeApiModal = () => {
+          dom.apiKeyModal.classList.add('hidden');
+          dom.apiKeyModal.classList.remove('flex');
+        };
+
+        dom.closeApiModalBtn.addEventListener('click', closeApiModal);
+        dom.apiKeyModal.addEventListener('click', e => {
+          if (e.target === dom.apiKeyModal) closeApiModal();
+        });
+
+        dom.saveApiKeyBtn.addEventListener('click', () => {
+          apiKey = dom.apiKeyInput.value.trim();
+          localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
+          updateEngineStatusUI();
+          closeApiModal();
+          showBanner(
+            apiKey ? 'Gemini API key saved. Live AI generation enabled.' : 'Cleared API key. Using Template Engine.',
+            'success'
+          );
+        });
+
+        dom.clearApiKeyBtn.addEventListener('click', () => {
+          apiKey = '';
+          dom.apiKeyInput.value = '';
+          localStorage.removeItem(STORAGE_KEYS.API_KEY);
+          updateEngineStatusUI();
+          closeApiModal();
+          showBanner('API key cleared. Using built-in Template Engine.', 'info');
+        });
+
+        // Brand profile inputs
+        const syncBrand = () => {
+          appState.brand.brandName = dom.brandNameInput.value;
+          appState.brand.targetAudience = dom.targetAudienceInput.value;
+          appState.brand.brandTone = dom.brandToneSelect.value;
+          appState.brand.valueProps = dom.valuePropsInput.value;
+          appState.brand.bannedPhrases = dom.bannedPhrasesInput.value;
+          renderBannedPills();
+          updateActiveDraftMeta();
+          refreshEditorDiagnostics();
+          persistState();
+        };
+
+        [
+          dom.brandNameInput,
+          dom.targetAudienceInput,
+          dom.brandToneSelect,
+          dom.valuePropsInput,
+          dom.bannedPhrasesInput
+        ].forEach(el => {
+          el.addEventListener('input', syncBrand);
+          el.addEventListener('change', syncBrand);
+        });
+
+        dom.resetBrandBtn.addEventListener('click', () => {
+          appState.brand = { ...SAMPLE_BRAND };
+          hydrateFormFields();
+          syncBrand();
+          showBanner('Loaded sample brand profile (PulseLedger).', 'info');
+        });
+
+        // Campaign brief
+        dom.campaignBriefInput.addEventListener('input', () => {
+          appState.campaignBrief = dom.campaignBriefInput.value;
+          persistState();
+        });
+
+        // Generate & Refine actions
+        dom.generateBtn.addEventListener('click', handleGenerateCopy);
+        dom.refineBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const type = btn.dataset.refine;
+            handleRefineCopy(type);
+          });
+        });
+
+        // Editor changes
+        dom.draftTitleInput.addEventListener('input', () => {
+          appState.activeDraft.title = dom.draftTitleInput.value;
+          persistState();
+        });
+
+        dom.draftCopyTextarea.addEventListener('input', () => {
+          appState.activeDraft.copy = dom.draftCopyTextarea.value;
+          refreshEditorDiagnostics();
+          persistState();
+        });
+
+        dom.copyDraftBtn.addEventListener('click', handleCopyDraft);
+        dom.saveDraftBtn.addEventListener('click', handleSaveDraftToLibrary);
+
+        // Campaign library filters
+        dom.starredFilterBtn.addEventListener('click', () => {
+          appState.starredOnly = !appState.starredOnly;
+          dom.starredFilterBtn.setAttribute('aria-pressed', String(appState.starredOnly));
+          dom.starredFilterBtn.classList.toggle('bg-amber-50', appState.starredOnly);
+          dom.starredFilterBtn.classList.toggle('dark:bg-amber-950/40', appState.starredOnly);
+          dom.starredFilterBtn.classList.toggle('border-amber-400', appState.starredOnly);
+          persistState();
+          renderLibrary();
+        });
+
+        dom.librarySearchInput.addEventListener('input', () => {
+          appState.searchQuery = dom.librarySearchInput.value;
+          persistState();
+          renderLibrary();
+        });
+      }
+
+      // Boot application
+      initTheme();
+      hydrateFormFields();
+      updateEngineStatusUI();
+      renderBannedPills();
+      renderFormatSelector();
+      updateActiveDraftMeta();
+      refreshEditorDiagnostics();
+      renderLibrary();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
